@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CashIn — Prove your edge. Get rewarded.</title>
+  <meta name="description" content="CashIn evaluation programmes for traders. Four ways to a CashIn account. Rewards up to 95%. Pay with MTN MoMo, Airtel Money, USDT or card. Trading is simulated with virtual funds.">
+  <meta name="theme-color" content="#F4ECDC">
+
+  <!-- Favicon: burnt-orange "C" with an up arrow -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23CC5500'/%3E%3Cpath d='M40 20a13 13 0 1 0 0 24' fill='none' stroke='%23F4ECDC' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M44 22l6-8 6 8h-4v8h-4v-8z' fill='%23F4ECDC'/%3E%3C/svg%3E">
+
+  <!-- Brand fonts (Space Grotesk / Inter / JetBrains Mono) with safe fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Everything is rendered by JavaScript (see js/app.js + js/home.js + js/dashboard.js) -->
+  <div id="app">
+    <noscript>
+      <div style="padding:3rem;font-family:sans-serif;max-width:640px;margin:0 auto">
+        <h1>CashIn</h1>
+        <p>Prove your edge. Get rewarded.</p>
+        <p>This site needs JavaScript to run the Trader Hub and the pricing tools.</p>
+      </div>
+    </noscript>
+  </div>
+  <div id="toast-root" aria-live="polite"></div>
+  <div id="modal-root"></div>
+
+  <!-- Load order matters. data.js is a plain script and runs first.
+       store.js is an ES module (it imports firebase.js and api.js), and modules
+       are deferred, so every script that depends on window.CI_STORE is also
+       "defer": deferred scripts and modules run in document order after parsing. -->
+  <script src="js/data.js"></script>
+  <script src="js/countries.js"></script>
+  <script type="module" src="js/store.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/auth.js"></script>
+  <script defer src="js/home.js"></script>
+  <script defer src="js/dashboard.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
